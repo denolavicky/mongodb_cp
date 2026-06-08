@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MongoDB CRUD Checkpoint</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      color: #00d4ff;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #1a1a1a;
+      border: 1px solid #00d4ff;
+      color: #00d4ff;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section {
+      background-color: #141414;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section h2 {
+      font-size: 1.1rem;
+      color: #ffffff;
+      margin-bottom: 0.3rem;
+    }
+
+    .section p.desc {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .code-block {
+      background-color: #0a0a0a;
+      border: 1px solid #1e1e1e;
+      border-radius: 6px;
+      padding: 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: #a8ff78;
+      white-space: pre-wrap;
+      margin-bottom: 1rem;
+    }
+
+    .image-placeholder {
+      background-color: #1a1a1a;
+      border: 2px dashed #333;
+      border-radius: 8px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    th {
+      background-color: #1a1a1a;
+      color: #00d4ff;
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #222;
+    }
+
+    td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid #1a1a1a;
+      color: #ccc;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background-color: #1a1a1a; }
+
+    .tag-delete {
+      background-color: #2a0a0a;
+      color: #ff6b6b;
+      border: 1px solid #ff6b6b44;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .tag-update {
+      background-color: #0a1a2a;
+      color: #00d4ff;
+      border: 1px solid #00d4ff44;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .tag-insert {
+      background-color: #0a2a0a;
+      color: #78ffa8;
+      border: 1px solid #78ffa844;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #00d4ff;
+      color: #0f0f0f;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+
+    .screenshot-note {
+      font-size: 0.78rem;
+      color: #555;
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>MongoDB CRUD Checkpoint</h1>
+  <p class="subtitle">Database: <strong style="color:#fff">contact</strong> &nbsp;|&nbsp; Collection: <strong style="color:#fff">contactlist</strong></p>
+
+  <!-- Step 1: Setup -->
+  <div class="section">
+    <span class="badge">Setup</span>
+    <h2><span class="step-number">1</span>Create Database & Collection</h2>
+    <p class="desc">Initialize the database and collection, then insert all documents.</p>
+    <div class="code-block">use contact
+
+db.createCollection("contactlist")
+
+db.contactlist.insertMany([
+  { lastName: "Ben",    firstName: "Moris",      email: "ben@gmail.com",     age: 26 },
+  { lastName: "Kefi",   firstName: "Seif",       email: "kefi@gmail.com",    age: 15 },
+  { lastName: "Emilie", firstName: "brouge",     email: "emilie.b@gmail.com",age: 40 },
+  { lastName: "Alex",   firstName: "brown",                                   age: 4  },
+  { lastName: "Denzel", firstName: "Washington",                              age: 3  }
+])</div>
+    <img src="screenshots/step_1.png" alt="step 1" style="width:100%; border-radius:8px; margin-top:0.5rem;" />
+  </div>
+
+  <!-- Step 2: Display All -->
+  <div class="section">
+    <span class="badge">Read</span>
+    <h2><span class="step-number">2</span>Display All Contacts</h2>
+    <p class="desc">Fetch and display every document in the collection.</p>
+    <div class="code-block">db.contactlist.find()</div>
+    <table>
+      <thead>
+        <tr><th>Last Name</th><th>First Name</th><th>Email</th><th>Age</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ben</td><td>Moris</td><td>ben@gmail.com</td><td>26</td></tr>
+        <tr><td>Kefi</td><td>Seif</td><td>kefi@gmail.com</td><td>15</td></tr>
+        <tr><td>Emilie</td><td>brouge</td><td>emilie.b@gmail.com</td><td>40</td></tr>
+        <tr><td>Alex</td><td>brown</td><td>—</td><td>4</td></tr>
+        <tr><td>Denzel</td><td>Washington</td><td>—</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <img src="screenshots/step_2.png" alt="step 2" style="width:100%; border-radius:8px; margin-top:0.5rem;" />
+  </div>
+
+  <!-- Step 3: Find by ID -->
+  <div class="section">
+    <span class="badge">Read</span>
+    <h2><span class="step-number">3</span>Find One Contact by ID</h2>
+    <p class="desc">Display all information about a single person using their ObjectId.</p>
+    <div class="code-block">db.contactlist.findOne({ _id: ObjectId("your_id_here") })</div>
+    <img src="screenshots/step_3.png" alt="step 3" style="width:100%; border-radius:8px; margin-top:0.5rem;" />
+  </div>
+
+  <!-- Step 4: Age > 18 -->
+  <div class="section">
+    <span class="badge">Read</span>
+    <h2><span class="step-number">4</span>Contacts with Age &gt; 18</h2>
+    <p class="desc">Filter contacts older than 18 years.</p>
+    <div class="code-block">db.contactlist.find({ age: { $gt: 18 } })</div>
+    <table>
+      <thead>
+        <tr><th>Last Name</th><th>First Name</th><th>Email</th><th>Age</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ben</td><td>Moris</td><td>ben@gmail.com</td><td>26</td></tr>
+        <tr><td>Emilie</td><td>brouge</td><td>emilie.b@gmail.com</td><td>40</td></tr>
+      </tbody>
+    </table>
+    <img src="screenshots/step_4.png" alt="step 4" style="width:100%; border-radius:8px; margin-top:0.5rem;" />
+  </div>
+
+  <!-- Step 5: Age > 18 and name contains "ah" -->
+  <div class="section">
+    <span class="badge">Read</span>
+    <h2><span class="step-number">5</span>Age &gt; 18 and Name Contains "ah"</h2>
+    <p class="desc">Combine age filter with a regex search on first or last name.</p>
+    <div class="code-block">db.contactlist.find({
+  age: { $gt: 18 },
+  $or: [
+    { firstName: { $regex: "ah", $options: "i" } },
+    { lastName:  { $regex: "ah", $options: "i" } }
+  ]
+})</div>
+    <img src="screenshots/step_5.png" alt="step 5" style="width:100%; border-radius:8px; margin-top:0.5rem;" />
+  </div>
+
+  <!-- Step 6: Update -->
+  <div class="section">
+    <span class="badge" style="border-color:#00d4ff; color:#00d4ff;">Update</span>
+    <h2><span class="step-number">6</span>Update Kefi's First Name</h2>
+    <p class="desc">Change <span class="tag-update">Seif</span> → <span class="tag-update">Anis</span> for the contact with last name Kefi.</p>
+    <div class="code-block">db.contactlist.updateOne(
+  { lastName: "Kefi", firstName: "Seif" },
+  { $set: { firstName: "Anis" } }
+)</div>
+    <img src="screenshots/step_6.png" alt="step 6" style="width:100%; border-radius:8px; margin-top:0.5rem;" />
+  </div>
+
+  <!-- Step 7: Delete -->
+  <div class="section">
+    <span class="badge" style="border-color:#ff6b6b; color:#ff6b6b;">Delete</span>
+    <h2><span class="step-number">7</span>Delete Contacts Aged Under 5</h2>
+    <p class="desc">Remove <span class="tag-delete">Alex (4)</span> and <span class="tag-delete">Denzel (3)</span> from the collection.</p>
+    <div class="code-block">db.contactlist.deleteMany({ age: { $lt: 5 } })</div>
+    <img src="screenshots/step_7.png" alt="step 7" style="width:100%; border-radius:8px; margin-top:0.5rem;" />
+  </div>
+
+  <!-- Step 8: Final List -->
+  <div class="section">
+    <span class="badge">Read</span>
+    <h2><span class="step-number">8</span>Final Contact List</h2>
+    <p class="desc">Display all remaining contacts after the delete operation.</p>
+    <div class="code-block">db.contactlist.find()</div>
+    <table>
+      <thead>
+        <tr><th>Last Name</th><th>First Name</th><th>Email</th><th>Age</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ben</td><td>Moris</td><td>ben@gmail.com</td><td>26</td></tr>
+        <tr><td>Kefi</td><td>Anis</td><td>kefi@gmail.com</td><td>15</td></tr>
+        <tr><td>Emilie</td><td>brouge</td><td>emilie.b@gmail.com</td><td>40</td></tr>
+      </tbody>
+    </table>
+    <img src="screenshots/step_8.png" alt="step 8" style="width:100%; border-radius:8px; margin-top:0.5rem;" />
+  </div>
+
+</body>
+</html>
